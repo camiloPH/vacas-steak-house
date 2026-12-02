@@ -1,2 +1,2 @@
 # Oculta la barra "Languages" de GitHub
-* linguist-detectable=false
+* linguist-detectable=false linguist-vendored=true

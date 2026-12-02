@@ -19,3 +19,8 @@ desktop.ini
 
 # El manual en Word se queda solo en el computador (en GitHub va el PDF)
 docs/*.docx
+
+# Solo para el computador: capturas del código y fuentes de los diagramas
+docs/pantallazos/
+docs/diagramas/fuentes/
+docs/diagramas/*.md
