@@ -16,3 +16,6 @@ para-hosting/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# El manual en Word se queda solo en el computador (en GitHub va el PDF)
+docs/*.docx
