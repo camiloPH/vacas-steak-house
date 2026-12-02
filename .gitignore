@@ -18,8 +18,9 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# El manual en Word se queda solo en el computador (en GitHub va el PDF)
+# El manual en Word y PDF se queda solo en el computador
 docs/*.docx
+docs/*.pdf
 
 # Solo para el computador: capturas del código y fuentes de los diagramas
 docs/pantallazos/
