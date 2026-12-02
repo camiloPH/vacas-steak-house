@@ -223,6 +223,36 @@ function ListaEditable({ titulo, tabla, filas, campos, resumen, nuevo, accion, e
     );
 }
 
+/** Casilla para cambiar el precio de un plato sin abrir la ventana: se escribe y se pulsa Enter. */
+function PrecioRapido({ plato, accion }) {
+    const actual = plato.precio === null || plato.precio === undefined ? '' : String(plato.precio);
+    const [valor, setValor] = useState(actual);
+    const [guardando, setGuardando] = useState(false);
+    useEffect(() => { setValor(actual); }, [actual]);
+
+    async function guardar() {
+        const limpio = valor.replace(/\D/g, '');        // "45.000" → "45000"
+        if (limpio === actual) { setValor(actual); return; }
+        setGuardando(true);
+        try {
+            await accion({ tabla: 'platos', accion: 'guardar', datos: { id: plato.id, precio: limpio } },
+                limpio ? plato.nombre + ': ' + formatoPrecio(limpio) : plato.nombre + ': sin precio.');
+        } catch { setValor(actual); }
+        setGuardando(false);
+    }
+
+    return (
+        <label className="precio-rapido" title="Escribe el precio y pulsa Enter">
+            <span>$</span>
+            <input inputMode="numeric" placeholder="Precio" value={valor} disabled={guardando}
+                aria-label={'Precio de ' + plato.nombre}
+                onChange={(e) => setValor(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
+                onBlur={guardar} />
+        </label>
+    );
+}
+
 /** Formulario de textos sueltos (tabla "ajustes"). */
 function FormularioAjustes({ campos, ajustes, accion }) {
     const inicial = () => Object.fromEntries(campos.map((c) => [c.campo, ajustes[c.campo] ?? '']));
@@ -392,14 +422,15 @@ function PanelDueno({ onCambio, onSesionVencida, onNombre }) {
                             nuevo={{ nombre: '', categoria_id: String(categoria.id), descripcion: '', precio: '', foto: '', agotado: false, visible: true }}
                             resumen={(p) => [p.nombre + (formatoPrecio(p.precio) ? ' · ' + formatoPrecio(p.precio) : ''), p.descripcion]}
                             accion={accion} editar={(e) => setEdicion({ ...e, inicial: { ...e.inicial, categoria_id: String(e.inicial.categoria_id) } })}
-                            extra={(p) => (
+                            extra={(p) => (<>
+                                <PrecioRapido plato={p} accion={accion} />
                                 <button type="button" title={esSi(p.agotado) ? 'Marcar disponible' : 'Marcar agotado'}
                                     className={esSi(p.agotado) ? 'boton-agotado activo' : 'boton-agotado'}
                                     onClick={() => accion({ tabla: 'platos', accion: 'guardar', datos: { id: p.id, agotado: !esSi(p.agotado) } },
                                         esSi(p.agotado) ? p.nombre + ' está disponible.' : p.nombre + ' quedó agotado.')}>
                                     {esSi(p.agotado) ? 'Agotado' : 'Disponible'}
                                 </button>
-                            )} />
+                            </>)} />
                     ))}
                 </div>
             )}

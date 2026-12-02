@@ -183,6 +183,32 @@
 
 .fila-botones .boton-agotado.activo { color: #ffd0c8; background: var(--vino); border-color: var(--vino); }
 
+/* Casilla de precio rápido en cada plato */
+.precio-rapido {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding-left: 10px;
+    background: var(--caja);
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    color: var(--dorado);
+    font-weight: 700;
+}
+
+.precio-rapido:focus-within { border-color: var(--dorado); }
+
+.precio-rapido input {
+    width: 92px;
+    height: 100%;
+    padding: 0 8px 0 4px;
+    background: transparent;
+    border: 0;
+    color: var(--texto);
+    font: inherit;
+    outline: none;
+}
+
 /* Formularios del panel */
 .ventana-panel {
     max-width: 520px;
