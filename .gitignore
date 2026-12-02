@@ -1,0 +1,18 @@
+# Datos secretos del dueño (correo y contraseña). En GitHub va config.ejemplo.php
+servidor/config.php
+
+# Documentos que no se suben
+LEEME.txt
+GUIA-DEL-CODIGO.md
+Guia del codigo - Vacas Steak House.docx
+
+# Versiones viejas y archivos para el hosting
+respaldo/
+para-hosting/
+*.zip
+
+# Archivos temporales de Word y del sistema
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store
