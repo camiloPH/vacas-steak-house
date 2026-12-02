@@ -1,0 +1,126 @@
+/* =====================================================================
+   ESTILOS DE LA PÁGINA DEL MENÚ (menu.html)
+   ===================================================================== */
+
+/* ===== Página del menú ===== */
+.cabecera-pagina {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 90px 24px 70px;
+    background:
+        radial-gradient(ellipse 70% 60% at 50% 120%, rgba(255, 122, 47, .45), transparent 70%),
+        linear-gradient(180deg, #0b0907, #1d120b);
+    border-bottom: 1px solid var(--borde);
+}
+
+.cabecera-pagina > *:not(.brasas) { position: relative; z-index: 2; }
+.cabecera-pagina .antetitulo { margin-top: 0; }
+
+/* Secciones del menú: título y debajo, uno tras otro, cada plato con su foto */
+.seccion-menu { padding: 80px 24px 70px; }
+
+.seccion-menu-brasa {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(232, 86, 42, .2), transparent 60%),
+        #140e0a;
+}
+
+.plato {
+    max-width: 420px;
+    margin: 0 auto 64px;
+    text-align: center;
+}
+
+.plato:last-child { margin-bottom: 0; }
+
+.plato h3 {
+    margin: 0;
+    font-size: 1.9rem;
+    color: var(--dorado-claro);
+}
+
+.plato p { margin: 4px 0 0; color: var(--texto-suave); }
+
+.plato img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-top: 18px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
+}
+
+/* Sección sin fotos (Bebidas): título con letra de brochazo y lista */
+.titulo-brochazo .titulo-seccion {
+    font-family: 'Kaushan Script', 'Segoe Script', cursive;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 7vw, 4.4rem);
+    line-height: 1.35;
+}
+
+.titulo-brochazo .titulo-seccion::after { margin-top: 4px; }
+
+.lista-bebidas {
+    list-style: none;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.lista-bebidas li {
+    padding: 8px 0;
+    font-family: 'Kaushan Script', 'Segoe Script', cursive;
+    font-size: 1.75rem;
+    color: var(--texto);
+}
+
+.lista-bebidas li::before {
+    content: '–';
+    margin-right: 14px;
+    color: var(--brasa);
+}
+
+.precio {
+    display: block;
+    margin-top: 6px;
+    color: var(--brasa);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+
+/* Página pública: platos agotados, precios en lista y horario */
+.plato-agotado img { filter: grayscale(1) brightness(.6); }
+
+.sello-agotado {
+    display: inline-block;
+    margin-top: 8px;
+    background: var(--vino);
+    color: #ffd0c8;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    border-radius: 999px;
+    padding: 4px 14px;
+}
+
+.lista-bebidas li.agotado { opacity: .5; text-decoration: line-through; }
+
+.precio-lista {
+    margin-left: 12px;
+    font-family: var(--letra-texto);
+    font-size: 1rem;
+    color: var(--brasa);
+}
+
+/* ===== Celulares ===== */
+@media (max-width: 700px) {
+    .seccion-menu { padding: 60px 20px 54px; }
+    .plato { margin-bottom: 52px; }
+    .plato h3 { font-size: 1.6rem; }
+}

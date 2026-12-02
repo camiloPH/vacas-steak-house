@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- PÁGINA DE INICIO — estilos en css/inicio.css, código en js/inicio.jsx -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -6,15 +7,22 @@
     <meta name="description" content="Vacas Steak House — Parrilla argentina en Bogotá">
     <title>Vacas Steak House</title>
     <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <!-- Enlaces viejos (index.html#menu, #panel, #agente) llevan a su página nueva -->
+    <script>
+        var viejo = { '#menu': 'menu.html', '#panel': 'panel.html', '#agente': 'agente.html' }[location.hash];
+        if (viejo) location.replace(viejo);
+    </script>
     <!-- Tipografías (si no hay internet se usan Georgia y Segoe UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap">
-    <link rel="stylesheet" href="estilos.css?v=20">
+    <!-- Estilos: primero los generales (todas las páginas) y luego los de esta página -->
+    <link rel="stylesheet" href="css/general.css?v=22">
+    <link rel="stylesheet" href="css/inicio.css?v=22">
 </head>
 <body>
 
-    <!-- Aquí React dibuja toda la página (ver app.jsx) -->
+    <!-- Aquí React dibuja la página -->
     <div id="raiz">
         <p class="cargando-pagina">Cargando…</p>
     </div>
@@ -24,8 +32,9 @@
     <script src="librerias/react-dom.min.js"></script>
     <script src="librerias/babel.min.js"></script>
 
-    <!-- Código de la página escrito en React (JSX) -->
-    <script type="text/babel" src="app.jsx?v=20"></script>
+    <!-- Código: primero lo compartido (barra, pie, login...) y luego lo de esta página -->
+    <script type="text/babel" src="js/comun.jsx?v=22"></script>
+    <script type="text/babel" src="js/inicio.jsx?v=22"></script>
 
 </body>
 </html>

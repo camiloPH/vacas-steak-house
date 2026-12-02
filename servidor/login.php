@@ -1,8 +1,8 @@
 <?php
 /**
  * Inicio de sesión del dueño.
- * Compara el correo y la contraseña con los de config.php.
- * Si coinciden, la sesión queda marcada como "dueño".
+ * Busca el correo en la tabla "usuarios" y compara la contraseña con la guardada
+ * cifrada (password_verify). Si coinciden, la sesión queda marcada con su id.
  */
 require __DIR__ . '/comun.php';
 
@@ -16,15 +16,11 @@ if ($bloqueo > time()) {
     responder(429, 'Demasiados intentos. Espera ' . ($bloqueo - time()) . ' segundos.');
 }
 
-// Sin contraseña propia nadie puede entrar
-if (in_array(ADMIN_CLAVE, ['', 'CAMBIAR'], true)) {
-    responder(503, 'Falta poner la contraseña en servidor/config.php.');
-}
+$consulta = bd()->prepare('SELECT id, nombre, clave_hash FROM usuarios WHERE correo = ?');
+$consulta->execute([$correo]);
+$usuario = $consulta->fetch();
 
-$correoOk = hash_equals(strtolower(trim(ADMIN_CORREO)), $correo);
-$claveOk  = hash_equals(ADMIN_CLAVE, $clave);
-
-if (!$correoOk || !$claveOk) {
+if (!$usuario || !password_verify($clave, $usuario['clave_hash'])) {
     $_SESSION['intentos'] = ($_SESSION['intentos'] ?? 0) + 1;
     if ($_SESSION['intentos'] >= 5) {
         $_SESSION['bloqueado_hasta'] = time() + 60;
@@ -34,7 +30,7 @@ if (!$correoOk || !$claveOk) {
     responder(401, 'Correo o contraseña incorrectos.');
 }
 
-session_regenerate_id(true);          // nueva sesión al entrar (más seguro)
-$_SESSION = ['es_dueno' => true];     // ← aquí se marca que es el dueño
+session_regenerate_id(true);                              // nueva sesión al entrar (más seguro)
+$_SESSION = ['usuario_id' => (int)$usuario['id']];       // ← aquí se marca que es el dueño
 
-responderOk(['nombre' => ADMIN_NOMBRE]);
+responderOk(['nombre' => $usuario['nombre']]);

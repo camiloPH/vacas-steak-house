@@ -25,3 +25,7 @@ docs/*.docx
 docs/pantallazos/
 docs/diagramas/fuentes/
 docs/diagramas/*.md
+
+# Fotos que sube el dueño desde el panel (viven en el hosting)
+fotos/subidas/*
+!fotos/subidas/.htaccess

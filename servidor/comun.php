@@ -1,5 +1,5 @@
 <?php
-/** Funciones compartidas: sesión, respuestas JSON y saber si el dueño inició sesión. */
+/** Funciones compartidas: base de datos, sesión, respuestas JSON y saber si el dueño inició sesión. */
 declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
@@ -12,10 +12,41 @@ $https = ($_SERVER['HTTPS'] ?? 'off') !== 'off' && !empty($_SERVER['HTTPS']);
 session_set_cookie_params(['path' => '/', 'httponly' => true, 'samesite' => 'Lax', 'secure' => $https]);
 session_start();
 
+/** Conexión con la base de datos MySQL (se abre una sola vez por petición). */
+function bd(): PDO
+{
+    static $pdo = null;
+    if ($pdo === null) {
+        try {
+            $pdo = new PDO(
+                'mysql:host=' . BD_HOST . ';dbname=' . BD_NOMBRE . ';charset=utf8mb4',
+                BD_USUARIO,
+                BD_CLAVE,
+                [
+                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION, // los errores lanzan excepción
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,       // filas como ['columna' => valor]
+                    PDO::ATTR_EMULATE_PREPARES   => false,                  // consultas preparadas reales
+                ]
+            );
+        } catch (PDOException $e) {
+            responder(503, 'No se pudo conectar con la base de datos. Revisa servidor/config.php.');
+        }
+    }
+    return $pdo;
+}
+
 /** ¿El que está usando la página es el dueño? */
 function esDueno(): bool
 {
-    return !empty($_SESSION['es_dueno']);
+    return !empty($_SESSION['usuario_id']);
+}
+
+/** Corta la petición si no es el dueño. */
+function exigirDueno(): void
+{
+    if (!esDueno()) {
+        responder(403, 'Tu sesión terminó. Inicia sesión de nuevo.');
+    }
 }
 
 function responder(int $codigo, string $error): void
